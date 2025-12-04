@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phase 7 · Contingency Planning Playbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Phase 7 · Contingency Planning</p>
+        <h1>What to do when your image pipeline breaks</h1>
+        <p class="lede">
+          Keep production moving when AI tools stall. Use these playbooks to
+          reroute, recover, and refocus on story impact.
+        </p>
+        <div class="tracks">
+          <button class="track-btn track-btn--active" data-track="fast">
+            Fast Track
+          </button>
+          <button class="track-btn" data-track="quality">Quality Track</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="principles">
+        <h2>Key principles you lead with</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Consistency is hard</h3>
+            <p>
+              Lock in camera angles, lighting, and reference sheets early. AI
+              drift is real—use ControlNet, pose rigs, and manual paint-overs to
+              correct mismatches. 100% match is fantasy; aim for “sellable”
+              continuity.
+            </p>
+            <ul>
+              <li>Keep style guides and key frames pinned on every prompt.</li>
+              <li>Run batches with identical seeds for main shots.</li>
+              <li>
+                Plan light-touch fixes in Photoshop, Krita, or Procreate to
+                smooth edges.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Time is precious</h3>
+            <p>
+              Decide what must ship today. Story-critical beats get top priority;
+              the rest can fall back to sketches or text cards.
+            </p>
+            <ul>
+              <li>Bundle similar prompts and queue overnight renders.</li>
+              <li>
+                Map “must have” vs “nice to have” frames before you start
+                recovery.
+              </li>
+              <li>
+                Offer viewers intentional jump cuts instead of late patch-ups.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Free tools first</h3>
+            <p>
+              Squeeze value from free tiers before spending. Reserve budget for
+              the shots only premium tools can deliver.
+            </p>
+            <ul>
+              <li>Switch to ComfyUI, Fooocus, or Krita AI Diffusion instantly.</li>
+              <li>Repurpose civitai LoRAs and weights already in your vault.</li>
+              <li>
+                If you hit rate limits, stagger tasks with friend accounts or
+                self-hosted backends.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Story over perfection</h3>
+            <p>
+              Emotion beats polish. Lock performance and pacing first; finesse
+              the visuals only where it elevates the mood.
+            </p>
+            <ul>
+              <li>Use narration or animatics to carry gaps in visuals.</li>
+              <li>Highlight hero moments with extra passes; leave rest suggestive.</li>
+              <li>Lean into stylized transitions to hide rough edges.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="playbook">
+        <h2>Tool failure playbook</h2>
+        <div class="accordion" id="triage">
+          <button class="accordion__toggle" aria-expanded="true">
+            1. Immediate triage (0–15 min)
+          </button>
+          <div class="accordion__panel open">
+            <div class="panel__track panel__track--fast">
+              <h3>Fast track</h3>
+              <ol>
+                <li>Log current blocker, screenshots, and seeds.</li>
+                <li>
+                  Swap to backup prompts using last stable seed values to keep
+                  look within tolerance.
+                </li>
+                <li>Kick off lightweight test renders in a secondary queue.</li>
+                <li>
+                  Notify the team which beats are paused and suggest storyboard
+                  swaps immediately.
+                </li>
+              </ol>
+            </div>
+            <div class="panel__track panel__track--quality">
+              <h3>Quality track</h3>
+              <ol>
+                <li>Audit tool release notes and known issues before rerendering.</li>
+                <li>
+                  Capture control assets (depth, normal, pose) for all affected
+                  frames to anchor future reruns.
+                </li>
+                <li>Recreate prompt chains inside ComfyUI for deterministic runs.</li>
+                <li>Stage manual paint-over tasks for art team if reruns fail.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion" id="alternatives">
+          <button class="accordion__toggle" aria-expanded="false">
+            2. Alternative channels (15–60 min)
+          </button>
+          <div class="accordion__panel">
+            <div class="panel__track panel__track--fast">
+              <h3>Fast track</h3>
+              <ol>
+                <li>Shift to free web UIs like Mage.Space or Leonardo free tier.</li>
+                <li>
+                  Reuse ControlNet poses with lighter base models (Anything 4.5,
+                  Juggernaut) for faster but close results.
+                </li>
+                <li>Fallback to stylized silhouettes or animatic frames.</li>
+                <li>Queue renders overnight and prep narration overlays now.</li>
+              </ol>
+            </div>
+            <div class="panel__track panel__track--quality">
+              <h3>Quality track</h3>
+              <ol>
+                <li>
+                  Spin up Automatic1111 on Colab free GPUs; sync local LoRAs via
+                  Google Drive.
+                </li>
+                <li>
+                  Use Stable Diffusion XL refiner passes for hero shots when time
+                  allows.
+                </li>
+                <li>
+                  Explore paid boosts (Midjourney, Adobe Firefly) only after free
+                  tiers tapped out.
+                </li>
+                <li>
+                  Plan manual clean-up pipeline (clip paint, mesh projection) for
+                  flagship frames.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion" id="salvage">
+          <button class="accordion__toggle" aria-expanded="false">
+            3. Salvage partial failures (60–180 min)
+          </button>
+          <div class="accordion__panel">
+            <div class="panel__track panel__track--fast">
+              <h3>Fast track</h3>
+              <ol>
+                <li>
+                  Patch layers from prior frames; stabilize motion with
+                  frame-interpolation.
+                </li>
+                <li>
+                  Use free tooling (DaVinci Resolve, Blender Grease Pencil) for
+                  quick rotoscope fixes.
+                </li>
+                <li>
+                  Overlay voice, SFX, or typography to mask visual gaps.
+                </li>
+                <li>
+                  Publish production notes documenting changes for transparency.
+                </li>
+              </ol>
+            </div>
+            <div class="panel__track panel__track--quality">
+              <h3>Quality track</h3>
+              <ol>
+                <li>
+                  Merge best passes with Photomosh, Topaz Video Enhance (trial),
+                  or manual matte painting.
+                </li>
+                <li>
+                  Leverage depth maps and camera export to rebuild scenes in 3D
+                  for controlled rerenders.
+                </li>
+                <li>
+                  Keep a colorist on standby to re-grade sequences for cohesion.
+                </li>
+                <li>
+                  Build a “version B” storyboard for festival cuts once time
+                  returns.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion" id="community">
+          <button class="accordion__toggle" aria-expanded="false">
+            4. Escalate to community (as needed)
+          </button>
+          <div class="accordion__panel">
+            <div class="panel__track panel__track--fast">
+              <h3>Fast track</h3>
+              <ol>
+                <li>
+                  Post concise bug reports with before/after frames to Discord
+                  (e.g., Stability AI, Runway) while renders continue.
+                </li>
+                <li>Ping trusted peers for quick prompt swaps or seeds.</li>
+                <li>
+                  Use template issue forms to accelerate upstream fixes without
+                  context switching.
+                </li>
+                <li>
+                  Before broadcasting publicly, prep a fallback plan in case help
+                  is slow.
+                </li>
+              </ol>
+            </div>
+            <div class="panel__track panel__track--quality">
+              <h3>Quality track</h3>
+              <ol>
+                <li>
+                  Organize review sessions with community experts; share VSF
+                  files or node graphs.
+                </li>
+                <li>
+                  Offer to trade assets or documentation in return for deep
+                  dives.
+                </li>
+                <li>
+                  Escalate to paid consultants only if show-stopper persists
+                  after community cycle.
+                </li>
+                <li>
+                  Update internal wiki with solved issues so future teams skip
+                  the slowdown.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline">
+        <h2>Decision matrix</h2>
+        <div class="timeline__wrapper">
+          <div class="timeline__lane timeline__lane--fast">
+            <h3>Fast track priorities</h3>
+            <ul>
+              <li>Story-critical frames only</li>
+              <li>Minimal rerenders</li>
+              <li>Reuse existing assets aggressively</li>
+              <li>Ship with justified imperfections</li>
+            </ul>
+          </div>
+          <div class="timeline__lane timeline__lane--quality">
+            <h3>Quality track priorities</h3>
+            <ul>
+              <li>Hero shots and marketing frames</li>
+              <li>Deterministic pipelines</li>
+              <li>Manual finishing timeboxed</li>
+              <li>Versioned documentation</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="resources">
+        <h2>Resource vault</h2>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <h3>Free tool kit</h3>
+            <ul>
+              <li>ComfyUI + ControlNet (self-host)</li>
+              <li>
+                Automatic1111 on Colab (pair with Google Drive for weights)
+              </li>
+              <li>Fooocus, Diffus, and Krita AI Diffusion</li>
+              <li>Blender Grease Pencil for quick paint-overs</li>
+            </ul>
+          </article>
+          <article class="resource-card">
+            <h3>Budget upgrades</h3>
+            <p>If funds allow, prioritize tools that unlock speed or polish.</p>
+            <ul>
+              <li>Runway Gen-2 credits for complex motion beats</li>
+              <li>Midjourney for high-consistency style frames</li>
+              <li>Topaz Video Enhance for upscale passes</li>
+              <li>Adobe Firefly for layered PSD handoff</li>
+            </ul>
+          </article>
+          <article class="resource-card">
+            <h3>Community lifelines</h3>
+            <ul>
+              <li>Reddit r/StableDiffusion, r/ComfyUI</li>
+              <li>Discord: Stability AI, RunDiffusion, Mage</li>
+              <li>
+                GitHub Issues templates for reproducible bug reports
+              </li>
+              <li>Notion or Obsidian doc of lessons learned</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Keep momentum: Deliver the story, document the gaps, and schedule polish
+        passes when the pipeline is steady again.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
